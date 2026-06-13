@@ -1,0 +1,19 @@
+{
+  "name": "Peter Jonhera — Web Developer & Brand Strategist",
+  "short_name": "PJ Portfolio",
+  "description": "Web Developer, Brand Strategist & Ministry Writer based in Norton, Zimbabwe.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#05080F",
+  "theme_color": "#00E5B2",
+  "lang": "en",
+  "scope": "/",
+  "icons": [
+    { "src": "/static/images/icon-32.png",  "sizes": "32x32",   "type": "image/png" },
+    { "src": "/static/images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/static/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["portfolio","business"],
+  "prefer_related_applications": false
+}

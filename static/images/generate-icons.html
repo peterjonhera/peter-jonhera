@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><title>Icon Generator</title></head>
+<body style="background:#05080F;display:flex;gap:24px;padding:24px;flex-wrap:wrap;align-items:flex-end">
+<p style="color:#4A5F78;font:12px monospace;width:100%">Open this file in a browser, right-click each canvas → Save Image As icon-32.png / icon-192.png / icon-512.png, then save them into this static/images/ folder.</p>
+<script>
+function makeIcon(size){
+  const c=document.createElement('canvas');c.width=c.height=size;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#05080F';ctx.fillRect(0,0,size,size);
+  ctx.strokeStyle='rgba(0,229,178,0.4)';ctx.lineWidth=size*0.025;
+  ctx.strokeRect(size*.05,size*.05,size*.9,size*.9);
+  const cs=size*.12,lw=size*.025;ctx.strokeStyle='#00E5B2';ctx.lineWidth=lw;
+  [[.05,.05,'r','b'],[.95,.05,'l','b'],[.05,.95,'r','t'],[.95,.95,'l','t']].forEach(([x,y,h,v])=>{
+    ctx.beginPath();ctx.moveTo(x*size+(h==='r'?cs:0),y*size);ctx.lineTo(x*size,y*size);ctx.lineTo(x*size,y*size+(v==='b'?cs:0));ctx.stroke();
+  });
+  ctx.fillStyle='#00E5B2';ctx.font=size*.28+'px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('PJ',size/2,size/2);
+  const lbl=document.createElement('div');lbl.style.cssText='color:#4A5F78;font:11px monospace;text-align:center;margin-top:4px';
+  lbl.textContent='icon-'+size+'.png';
+  const w=document.createElement('div');w.appendChild(c);w.appendChild(lbl);document.body.appendChild(w);
+}
+[32,192,512].forEach(makeIcon);
+</script></body></html>

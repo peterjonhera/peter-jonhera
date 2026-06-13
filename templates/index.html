@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#00E5B2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PJ Portfolio" />
+  <title>Peter Jonhera — Web Developer & Brand Strategist</title>
+  <meta name="description"
+    content="Peter Jonhera builds digital products, brand identities, and written materials for the Zimbabwean market." />
+  <link rel="manifest" href="{{ url_for('manifest') }}" />
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icon-192.png') }}" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/icon-32.png') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,400;1,9..144,200;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05080F;
+      --surface: #080D17;
+      --border: #0E1829;
+      --border-hi: rgba(0, 229, 178, 0.22);
+      --teal: #00E5B2;
+      --teal-dim: rgba(0, 229, 178, 0.12);
+      --text: #C8D8E8;
+      --muted: #4A5F78;
+      --heading: #E8F0F8;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--teal);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes scanline {
+      0% {
+        transform: translateY(-100%)
+      }
+
+      100% {
+        transform: translateY(100vh)
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%)
+      }
+
+      to {
+        transform: translateY(0)
+      }
+    }
+
+    /* ── PWA helper bars ── */
+    #offline-banner {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      z-index: 190;
+      background: rgba(255, 180, 0, 0.12);
+      border-bottom: 1px solid rgba(255, 180, 0, 0.35);
+      color: #FFB400;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-align: center;
+      padding: 8px;
+    }
+
+    body.offline #offline-banner {
+      display: block;
+    }
+
+    #install-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 190;
+      background: rgba(8, 13, 23, 0.97);
+      border-top: 1px solid var(--border-hi);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text);
+      backdrop-filter: blur(12px);
+      animation: slideDown 0.4s ease;
+    }
+
+    #install-bar span {
+      flex: 1;
+    }
+
+    #install-btn {
+      background: var(--teal);
+      color: var(--bg);
+      border: none;
+      padding: 8px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+
+    #install-dismiss {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px 8px;
+    }
+
+    /* ── Layout ── */
+    .sec {
+      padding: 96px 48px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ── Labels & headings ── */
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    h2.serif {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 200;
+      color: var(--heading);
+      line-height: 1.18;
+      margin-bottom: 56px;
+      letter-spacing: -0.02em;
+    }
+
+    h2.serif em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .card:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-4px);
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(5, 8, 15, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-logo {
+      font-size: 14px;
+      color: var(--teal);
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+      padding: 4px 0;
+    }
+
+    .nav-links button.active,
+    .nav-links button:hover {
+      color: var(--teal);
+    }
+
+    .btn-hire {
+      background: transparent;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-hire:hover {
+      background: var(--teal);
+      color: var(--bg);
+    }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-hi);
+      color: var(--teal);
+      cursor: pointer;
+      padding: 6px 10px;
+      font-size: 18px;
+      line-height: 1;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .mob-menu {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 150;
+      background: rgba(5, 8, 15, 0.97);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+
+    .mob-menu.open {
+      display: flex;
+    }
+
+    .mob-menu button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    .mob-menu button:hover {
+      color: var(--teal);
+    }
+
+    /* ── Hero ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #dot-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0, 229, 178, 0.08), transparent);
+      animation: scanline 8s linear infinite;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding-top: 120px;
+      width: 100%;
+    }
+
+    .hero-content .label {
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    h1.hero-name {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 200;
+      line-height: 0.95;
+      color: var(--heading);
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      animation: fadeUp 0.7s ease 0.25s both;
+    }
+
+    h1.hero-name span {
+      font-style: italic;
+      color: var(--teal);
+      opacity: 0.85;
+    }
+
+    .hero-type {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      margin-bottom: 32px;
+      font-weight: 300;
+      color: var(--muted);
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+
+    .hero-type .cursor {
+      color: var(--teal);
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+    }
+
+    .hero-desc {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      font-weight: 300;
+      animation: fadeUp 0.7s ease 0.55s both;
+      margin-bottom: 48px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.7s both;
+    }
+
+    .btn-primary {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 13px 30px;
+      background: var(--teal);
+      color: var(--bg);
+      border: 1px solid var(--teal);
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 13px 30px;
+      background: transparent;
+      color: var(--teal);
+      border: 1px solid rgba(0, 229, 178, 0.35);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 48px;
+      margin-top: 72px;
+      animation: fadeUp 0.7s ease 0.85s both;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      border-left: 1px solid var(--border-hi);
+      padding-left: 20px;
+    }
+
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 200;
+      font-size: 36px;
+      color: var(--teal);
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .tag {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-hi);
+      color: var(--teal);
+      padding: 5px 12px;
+    }
+
+    .photo-frame {
+      position: relative;
+    }
+
+    .photo-box {
+      aspect-ratio: 1/1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-box .glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0, 229, 178, 0.05) 0%, transparent 70%);
+    }
+
+    .corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+    }
+
+    .corner.tl {
+      top: 0;
+      left: 0;
+      border-top: 1px solid var(--teal);
+      border-left: 1px solid var(--teal);
+    }
+
+    .corner.tr {
+      top: 0;
+      right: 0;
+      border-top: 1px solid var(--teal);
+      border-right: 1px solid var(--teal);
+    }
+
+    .corner.bl {
+      bottom: 0;
+      left: 0;
+      border-bottom: 1px solid var(--teal);
+      border-left: 1px solid var(--teal);
+    }
+
+    .corner.br {
+      bottom: 0;
+      right: 0;
+      border-bottom: 1px solid var(--teal);
+      border-right: 1px solid var(--teal);
+    }
+
+    .photo-initials {
+      font-family: 'Fraunces', serif;
+      font-size: 80px;
+      font-weight: 200;
+      color: var(--border);
+      line-height: 1;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .photo-caption {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .photo-shadow {
+      position: absolute;
+      top: 12px;
+      right: -12px;
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--border);
+      z-index: -1;
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .skill-card {
+      padding: 32px 28px;
+      height: 100%;
+      background: var(--surface);
+    }
+
+    .skill-icon {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      color: var(--teal);
+      margin-bottom: 14px;
+      line-height: 1;
+    }
+
+    .skill-title {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--heading);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .skill-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .skill-dot {
+      width: 3px;
+      height: 3px;
+      background: var(--teal);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .skill-tag span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ── Projects ── */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .proj-card {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 32px;
+      padding: 36px 40px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .proj-card:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-3px);
+    }
+
+    .proj-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 200;
+      font-size: 40px;
+      color: var(--border);
+      line-height: 1;
+    }
+
+    .proj-featured {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-top: 6px;
+      border-left: 2px solid var(--teal);
+      padding-left: 6px;
+    }
+
+    .proj-header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .proj-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 22px;
+      color: var(--heading);
+      line-height: 1;
+    }
+
+    .proj-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .proj-type {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .proj-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 520px;
+      font-weight: 300;
+    }
+
+    .proj-link {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      border: 1px solid var(--border-hi);
+      padding: 8px 14px;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+
+    .proj-link:hover {
+      background: var(--teal-dim);
+    }
+
+    .proj-private {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ── Contact ── */
+    #contact {
+      text-align: center;
+    }
+
+    #contact .label {
+      justify-content: center;
+    }
+
+    #contact h2.serif {
+      margin-bottom: 16px;
+    }
+
+    .contact-desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 480px;
+      margin: 0 auto 48px;
+      font-weight: 300;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 24px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em;
+      font-weight: 400;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+      background: var(--surface);
+    }
+
+    .contact-link:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      font-size: 13px;
+      color: var(--teal);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Reveal animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .sec {
+        padding: 64px 20px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      nav {
+        padding: 0 20px;
+      }
+
+      footer {
+        padding: 24px 20px;
+      }
+
+      .proj-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">&lt;PJ /&gt;</div>
+    <div class="nav-links">
+      <button onclick="goto('about')" class="nav-btn">About</button>
+      <button onclick="goto('skills')" class="nav-btn">Skills</button>
+      <button onclick="goto('projects')" class="nav-btn">Projects</button>
+      <button onclick="goto('contact')" class="nav-btn">Contact</button>
+      <button class="btn-hire" onclick="goto('contact')">Hire Me</button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMob()">☰</button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mob-menu" id="mob-menu">
+    <button onclick="goto('about');toggleMob()">About</button>
+    <button onclick="goto('skills');toggleMob()">Skills</button>
+    <button onclick="goto('projects');toggleMob()">Projects</button>
+    <button onclick="goto('contact');toggleMob()">Contact</button>
+  </div>
+
+  <!-- PWA banners -->
+  <div id="offline-banner">⚡ You're offline — browsing cached version</div>
+  <div id="install-bar" style="display:none">
+    <span>Add Peter Jonhera to your home screen</span>
+    <button id="install-btn">Install</button>
+    <button id="install-dismiss">✕</button>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <canvas id="dot-canvas"></canvas>
+    <div class="scanline"></div>
+    <div class="sec hero-content">
+      <div class="label">Norton · Zimbabwe · Available for Projects</div>
+      <h1 class="hero-name">Peter<br><span>Jonhera</span></h1>
+      <div class="hero-type">// <span id="type-target"></span><span class="cursor">|</span></div>
+      <p class="hero-desc">
+        I build digital products, brand identities, and written materials for the Zimbabwean market — with precision,
+        transparency, and deep respect for the people they serve.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="goto('projects')">View Work →</button>
+        <button class="btn-outline" onclick="goto('contact')">Get in Touch</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num">05+</div>
+          <div class="stat-lbl">Years Active</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">03</div>
+          <div class="stat-lbl">Projects Shipped</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">02</div>
+          <div class="stat-lbl">Active Ventures</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="sec">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="label">About Me</div>
+        <h2 class="serif">Building where<br /><em>craft meets</em><br />conviction.</h2>
+        <p>
+          Based in Norton, Zimbabwe, I run <strong>Oil Change Zim</strong> — an oil change business specialising in
+          hybrid vehicles — while designing web presences and brand systems for local businesses.
+        </p>
+        <p>
+          Alongside technical work, I write and teach within the <strong>Seventh-day Adventist</strong> church —
+          producing theological materials designed to produce conviction strong enough to move people to action.
+        </p>
+        <div class="tags">
+          <span class="tag">Integrity</span>
+          <span class="tag">Transparency</span>
+          <span class="tag">Craft</span>
+          <span class="tag">Compassion</span>
+          <span class="tag">Precision</span>
+        </div>
+      </div>
+      <div class="photo-frame reveal" style="transition-delay:0.15s">
+        <div class="photo-box">
+          <div class="glow"></div>
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div>
+            <div class="photo-initials">PJ</div>
+            <div class="photo-caption">Photo placeholder</div>
+          </div>
+        </div>
+        <div class="photo-shadow"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SKILLS -->
+  <section id="skills" class="sec">
+    <div class="reveal">
+      <div class="label">Expertise</div>
+      <h2 class="serif">A toolkit forged<br />across <em>four disciplines</em>.</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card card reveal">
+        <div class="skill-icon">⌗</div>
+        <div class="skill-title">Full-Stack Development</div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Flask / Python</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>React &amp; PWA</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>HTML · CSS · JS</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>cPanel Hosting</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>REST APIs</span></div>
+      </div>
+      <div class="skill-card card reveal" style="transition-delay:0.08s">
+        <div class="skill-icon">◈</div>
+        <div class="skill-title">Brand &amp; Identity</div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Logo Systems</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>UI / UX</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Afro-futurist Design</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Print &amp; Digital</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Visual Strategy</span></div>
+      </div>
+      <div class="skill-card card reveal" style="transition-delay:0.16s">
+        <div class="skill-icon">✦</div>
+        <div class="skill-title">AI &amp; Prompt Engineering</div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>AI-Powered Workflows</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Prompt Architecture</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Structured Outputs</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Business Automation</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>LLM Integration</span></div>
+      </div>
+      <div class="skill-card card reveal" style="transition-delay:0.24s">
+        <div class="skill-icon">❧</div>
+        <div class="skill-title">Ministry &amp; Writing</div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Theological Writing</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Sermon Frameworks</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>SDA Doctrine</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Discipleship Design</span></div>
+        <div class="skill-tag"><span class="skill-dot"></span><span>Persuasive Prose</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="sec">
+    <div class="reveal">
+      <div class="label">Selected Work</div>
+      <h2 class="serif">Three projects.<br /><em>One market.</em><br />Real outcomes.</h2>
+    </div>
+    <div class="projects-list">
+
+      <div class="proj-card reveal">
+        <div>
+          <div class="proj-num">01</div>
+        </div>
+        <div>
+          <div class="proj-header">
+            <span class="proj-title">Oil Change Zim</span>
+            <span class="proj-sub">— oilchange.co.zw</span>
+          </div>
+          <div class="proj-type">Flask · PWA · Brand</div>
+          <p class="proj-desc">Full-stack portal for Zimbabwe's leading hybrid &amp; Japanese-import vehicle maintenance
+            business. WhatsApp booking, real pricing, and a mobile-first experience built for the local market.</p>
+        </div>
+        <div>
+          <a class="proj-link" href="https://oilchange.co.zw" target="_blank" rel="noreferrer">Visit ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal" style="transition-delay:0.07s">
+        <div>
+          <div class="proj-num">02</div>
+        </div>
+        <div>
+          <div class="proj-header">
+            <span class="proj-title">Toyota Master Zimbabwe</span>
+            <span class="proj-sub">— toyotamaster.co.zw</span>
+          </div>
+          <div class="proj-type">Web · PWA</div>
+          <p class="proj-desc">Brand web presence and progressive web app for Harare's specialist Toyota service centre.
+            Fleet scheduling UX and market-localised service content.</p>
+        </div>
+        <div>
+          <a class="proj-link" href="https://toyotamaster.co.zw" target="_blank" rel="noreferrer">Visit ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal" style="transition-delay:0.14s">
+        <div>
+          <div class="proj-num">03</div>
+        </div>
+        <div>
+          <div class="proj-header">
+            <span class="proj-title">Pavers Contracting</span>
+            <span class="proj-sub">— pavers.co.zw</span>
+          </div>
+          <div class="proj-type">Web · Brand</div>
+          <p class="proj-desc">Professional digital presence for a Zimbabwean paving firm. Project showcase, quote
+            request flows, and SEO-architected content for local search visibility.</p>
+        </div>
+        <div>
+          <a class="proj-link" href="https://pavers.co.zw" target="_blank" rel="noreferrer">Visit ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="sec">
+    <div class="reveal">
+      <div class="label">Contact</div>
+      <h2 class="serif">Let's make<br /><em>something</em><br />worth making.</h2>
+      <p class="contact-desc">
+        Whether you need a web build, a brand identity, or strategic writing — I want to hear about the problem first,
+        not the budget.
+      </p>
+      <div class="contact-links">
+        <a class="contact-link" href="https://wa.me/263788383407" target="_blank" rel="noreferrer">💬 WhatsApp</a>
+        <a class="contact-link" href="mailto:peterjprojects@gmail.com">✉ Email</a>
+        <a class="contact-link" href="https://oilchange.co.zw" target="_blank" rel="noreferrer">⚙ Oil Change Zim</a>
+        <a class="contact-link" href="https://linkedin.com/in/peterjonhera" target="_blank" rel="noreferrer">in
+          LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">&lt;PJ /&gt;</span>
+    <span class="footer-copy">© 2026 · Norton, Zimbabwe</span>
+  </footer>
+
+  <script>
+    /* ── Nav scroll ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* ── Smooth scroll ── */
+    function goto(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ── Mobile menu ── */
+    function toggleMob() {
+      const m = document.getElementById('mob-menu');
+      const h = document.getElementById('hamburger');
+      const open = m.classList.toggle('open');
+      h.textContent = open ? '✕' : '☰';
+    }
+
+    /* ── Typing effect ── */
+    const WORDS = ['Web Developer', 'Brand Strategist', 'Ministry Writer', 'Business Builder'];
+    let wIdx = 0, cIdx = 0, deleting = false;
+    const target = document.getElementById('type-target');
+    function type() {
+      const word = WORDS[wIdx];
+      if (!deleting) {
+        target.textContent = word.slice(0, ++cIdx);
+        if (cIdx === word.length) { deleting = true; setTimeout(type, 1800); return; }
+      } else {
+        target.textContent = word.slice(0, --cIdx);
+        if (cIdx === 0) { deleting = false; wIdx = (wIdx + 1) % WORDS.length; }
+      }
+      setTimeout(type, deleting ? 45 : 90);
+    }
+    type();
+
+    /* ── Dot grid canvas ── */
+    const canvas = document.getElementById('dot-canvas');
+    const ctx = canvas.getContext('2d');
+    const mouse = { x: -9999, y: -9999 };
+    const GAP = 30, R = 1.5, MAX_D = 130;
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('touchmove', e => {
+      mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY;
+    }, { passive: true });
+
+    function drawDots() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const rect = canvas.getBoundingClientRect();
+      const cols = Math.ceil(canvas.width / GAP);
+      const rows = Math.ceil(canvas.height / GAP);
+      for (let c = 0; c <= cols; c++) {
+        for (let r = 0; r <= rows; r++) {
+          const x = c * GAP, y = r * GAP;
+          const dist = Math.hypot(x - (mouse.x - rect.left), y - (mouse.y - rect.top));
+          const prox = Math.max(0, 1 - dist / MAX_D);
+          ctx.beginPath();
+          ctx.arc(x, y, R + prox * 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0,229,178,${0.08 + prox * 0.55})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(drawDots);
+    }
+    drawDots();
+
+    /* ── Scroll reveal ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ── PWA: service worker registration ── */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/serviceworker.js', { scope: '/' })
+          .then(r => console.log('[SW] Registered:', r.scope))
+          .catch(e => console.warn('[SW] Failed:', e));
+      });
+    }
+
+    /* ── PWA: offline detection ── */
+    function updateOnline() { document.body.classList.toggle('offline', !navigator.onLine); }
+    window.addEventListener('online', updateOnline);
+    window.addEventListener('offline', updateOnline);
+    updateOnline();
+
+    /* ── PWA: install prompt ── */
+    let deferredPrompt = null;
+    const installBar = document.getElementById('install-bar');
+    const installBtn = document.getElementById('install-btn');
+    const installDismiss = document.getElementById('install-dismiss');
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBar.style.display = 'flex';
+    });
+    installBtn?.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBar.style.display = 'none';
+    });
+    installDismiss?.addEventListener('click', () => { installBar.style.display = 'none'; });
+    window.addEventListener('appinstalled', () => { installBar.style.display = 'none'; });
+  </script>
+</body>
+
+</html>
